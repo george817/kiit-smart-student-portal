@@ -1,0 +1,28 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment variables
+.env
+
+# Virtual environment
+venv/
+env/
+ENV/
+
+# Database files
+*.db
+*.sqlite3
+portal.db
+
+# Flask files
+instance/
+.webassets-cache
+
+# Mac OS files
+.DS_Store
+
+# Uploaded files
+app/static/uploads/*
+!app/static/uploads/.gitkeep

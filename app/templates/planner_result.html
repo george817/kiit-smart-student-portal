@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Your Personalized Study Plan</h2>
+<div class="card">
+    <div class="card-body">
+        <div style="white-space: pre-wrap;">{{ plan }}</div>
+    </div>
+</div>
+<a href="{{ url_for('planner.planner') }}" class="btn btn-secondary mt-3">Create Another Plan</a>
+{% endblock %}

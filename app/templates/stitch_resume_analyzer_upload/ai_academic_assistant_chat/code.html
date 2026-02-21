@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Academic Assistant Chat</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#bd0f0f",
+                        "primary-dark": "#8a0b0b",
+                        "primary-light": "#fdf2f2",
+                        "accent-gold": "#d4af37",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#221010",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background-color: rgba(189, 15, 15, 0.2);
+            border-radius: 20px;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .dark .glass-effect {
+            background: rgba(34, 16, 16, 0.85);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 h-screen w-full flex overflow-hidden">
+<!-- Left Sidebar (Collapsed/Icon-based) -->
+<nav class="hidden md:flex flex-col items-center w-16 md:w-20 bg-primary py-6 gap-8 shrink-0 z-20 shadow-xl">
+<div class="size-10 rounded-full bg-white/20 flex items-center justify-center text-white mb-4">
+<span class="material-symbols-outlined text-2xl">school</span>
+</div>
+<button class="size-10 flex items-center justify-center text-white/70 hover:text-accent-gold transition-colors relative group">
+<span class="material-symbols-outlined text-2xl">dashboard</span>
+<span class="absolute left-14 bg-slate-800 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">Dashboard</span>
+</button>
+<button class="size-10 flex items-center justify-center text-accent-gold transition-colors relative group bg-white/10 rounded-xl">
+<span class="material-symbols-outlined text-2xl">chat_bubble</span>
+<span class="absolute left-14 bg-slate-800 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">Assistant</span>
+</button>
+<button class="size-10 flex items-center justify-center text-white/70 hover:text-accent-gold transition-colors relative group">
+<span class="material-symbols-outlined text-2xl">calendar_month</span>
+<span class="absolute left-14 bg-slate-800 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">Schedule</span>
+</button>
+<button class="size-10 flex items-center justify-center text-white/70 hover:text-accent-gold transition-colors relative group">
+<span class="material-symbols-outlined text-2xl">grade</span>
+<span class="absolute left-14 bg-slate-800 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">Grades</span>
+</button>
+<div class="mt-auto flex flex-col gap-4">
+<button class="size-10 flex items-center justify-center text-white/70 hover:text-accent-gold transition-colors">
+<span class="material-symbols-outlined text-2xl">settings</span>
+</button>
+<div class="size-8 rounded-full bg-cover bg-center border-2 border-accent-gold" data-alt="User profile picture thumbnail" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAW5tZfkD9tinpMlAlSoJ-XgmIOIVYycnq2mdSPSAEGZmA8c-EgzR2eubcM2SngnvEKpGBk5vA-YR8J6qnhLTZSbwYl8linfzrjh_gZF9PzfCvpJ0tvKWPwb6VSZaUfIg2UKsw3wunPQXZcvH9YezORz4nsyl-LK9_tKHF-5HXtVXnK6yYdtTC1rXCEnxMa6mBaeTW2nKKkSrS50YrTmnM0zlarTtwz34NdpuZyp7XIcEoGvcR_f4NEJN3DKlif9LJvOLLBZRDQzKvU");'></div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col relative h-full w-full">
+<!-- Top Navigation Bar -->
+<header class="h-16 bg-primary shadow-md flex items-center justify-between px-4 z-10 shrink-0">
+<div class="flex items-center gap-3">
+<button class="text-white md:hidden">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<button class="text-white hover:text-accent-gold transition-colors hidden md:block">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<div class="flex flex-col">
+<h1 class="text-white text-lg font-bold tracking-tight">AI Assistant</h1>
+<div class="flex items-center gap-1.5">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+</span>
+<span class="text-white/80 text-xs font-normal">Online</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<!-- Mobile Only User Avatar -->
+<div class="md:hidden size-8 rounded-full bg-cover bg-center border border-accent-gold" data-alt="User profile picture thumbnail mobile" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDFHJPcmY_Rdb9luSzjGhxcv4DBZQNARALQ3suTYhev7GKgjr1smwZ-yd6B4H0Gb_fVn0s_2bY7tERATDw89N7G0De4INHxFBei7ntZpOrmH-wmrqT9vF0WRyZnIs3wgRHodrORXSqV7-uSPagLm6liQX2RdiuPhuwzynfpDLPNzR2QAOVvXcHnV3ZjWjJ-9SGqIjVLXVrux2ESVi1u-Sg7BCfqPVcyR9Z4fAsvnm_Di7BEZSSvGm6XV1_rGkCBPSzsCykjJ9XMA6vm");'></div>
+<button class="text-white/90 hover:text-white">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</header>
+<!-- Chat Stream Area -->
+<main class="flex-1 overflow-y-auto p-4 pb-24 scroll-smooth bg-background-light dark:bg-background-dark" id="chat-container">
+<!-- Date Divider -->
+<div class="flex justify-center mb-6">
+<span class="text-xs font-medium text-primary/60 dark:text-primary/40 bg-primary/5 dark:bg-white/5 px-3 py-1 rounded-full">Today, 9:41 AM</span>
+</div>
+<!-- Welcome Message (AI) -->
+<div class="flex items-end gap-3 mb-6">
+<div class="size-8 shrink-0 rounded-full bg-white dark:bg-slate-800 border border-accent-gold/30 flex items-center justify-center overflow-hidden shadow-sm">
+<img alt="AI Assistant Avatar" class="w-full h-full object-cover" data-alt="Abstract AI avatar or university mascot logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQnspvm59ZFUhVV3tQ01Zi1fmnbiKLUL10yem83EBoAol0sJAVjaZ-PcQKgdqPCPoQi-CRHDjUWItJpihSlUs98Q9_G8Ks9xNuRh8QQj2iLYtvN6XRNLYNm2ln_9ddrB71-7CX8q_oRySEERK59grbBu26h1VaL5MSQ_pgYe7JR0Qp2M3u1rXHKm1lg_oI7C7ziTWRCV_7y7ILtFizOhUfpCy4oVQ5o3h-lHrXvyGPz9vVCJ58yZO4wC3TFjL7h4LAFU5PnHiiRIyf"/>
+</div>
+<div class="flex flex-col gap-1 max-w-[85%] md:max-w-[70%]">
+<span class="text-xs text-slate-500 dark:text-slate-400 ml-1">KIIT Assistant</span>
+<div class="bg-white dark:bg-slate-800 border border-accent-gold/40 p-3.5 rounded-2xl rounded-bl-sm text-sm text-slate-800 dark:text-slate-200 shadow-sm leading-relaxed">
+<p>Hello! I'm your academic assistant. How can I help you with your studies today?</p>
+</div>
+<!-- Quick Actions Suggestions -->
+<div class="flex flex-wrap gap-2 mt-1">
+<button class="px-3 py-1.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-accent-gold/50 rounded-full text-xs font-medium text-slate-600 dark:text-slate-300 transition-colors shadow-sm">Check GPA</button>
+<button class="px-3 py-1.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-accent-gold/50 rounded-full text-xs font-medium text-slate-600 dark:text-slate-300 transition-colors shadow-sm">Exam Schedule</button>
+<button class="px-3 py-1.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-accent-gold/50 rounded-full text-xs font-medium text-slate-600 dark:text-slate-300 transition-colors shadow-sm">Library Due Dates</button>
+</div>
+</div>
+</div>
+<!-- User Message -->
+<div class="flex items-end justify-end gap-3 mb-6">
+<div class="flex flex-col gap-1 items-end max-w-[85%] md:max-w-[70%]">
+<span class="text-xs text-slate-500 dark:text-slate-400 mr-1">You</span>
+<div class="bg-primary-light dark:bg-primary/20 p-3.5 rounded-2xl rounded-br-sm text-sm text-slate-900 dark:text-slate-100 shadow-sm leading-relaxed border border-transparent dark:border-primary/20">
+<p>Can you show me my exam schedule for this semester? particularly for Computer Science.</p>
+</div>
+</div>
+<!-- Optional: User avatar could go here, usually chat apps omit user avatar on right for cleaner look on mobile, but keeping structure if needed -->
+</div>
+<!-- AI Response with Structured Data -->
+<div class="flex items-end gap-3 mb-6">
+<div class="size-8 shrink-0 rounded-full bg-white dark:bg-slate-800 border border-accent-gold/30 flex items-center justify-center overflow-hidden shadow-sm">
+<img alt="AI Assistant Avatar" class="w-full h-full object-cover" data-alt="Abstract AI avatar or university mascot logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgBTEIM5b88WN4i7eKkvnbbo31Wbs0aLGgkBaHSNjeIknLsUAAKkU3H9yxx1LnJu85YiT2c3Uwu1JdAvUUsv40q4dgyHkdsy3h6vYn5jO6qAmUhr7VbYmfdXgZGSEkHc9_gf1r4arr1WfrbRsPwTertVep08JdcFvtFMyuIVfXguwbyBNrnMz1AO2GpjpvKQKRKx-A9hBzNYIviWBY9F-5smQhspiNNH_t4k5Qirv57ezG28k0xmcTNmQgI5F8zuPUm0VX8RMfjYZn"/>
+</div>
+<div class="flex flex-col gap-1 max-w-[90%] md:max-w-[70%]">
+<span class="text-xs text-slate-500 dark:text-slate-400 ml-1">KIIT Assistant</span>
+<div class="bg-white dark:bg-slate-800 border border-accent-gold/40 p-4 rounded-2xl rounded-bl-sm text-sm text-slate-800 dark:text-slate-200 shadow-sm leading-relaxed">
+<p class="mb-3">Certainly. Here is the mid-semester examination schedule for your enrolled Computer Science courses:</p>
+<!-- Mini Table Card -->
+<div class="bg-slate-50 dark:bg-slate-900/50 rounded-lg overflow-hidden border border-slate-100 dark:border-slate-700">
+<div class="grid grid-cols-3 gap-2 p-2 bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+<div>Date</div>
+<div>Time</div>
+<div>Subject</div>
+</div>
+<div class="grid grid-cols-3 gap-2 p-3 border-b border-slate-100 dark:border-slate-700 text-xs items-center">
+<div class="font-medium text-primary dark:text-primary-light">Oct 12</div>
+<div class="text-slate-600 dark:text-slate-400">10:00 AM</div>
+<div class="text-slate-800 dark:text-slate-200">CS-101 (Intro)</div>
+</div>
+<div class="grid grid-cols-3 gap-2 p-3 border-b border-slate-100 dark:border-slate-700 text-xs items-center">
+<div class="font-medium text-primary dark:text-primary-light">Oct 14</div>
+<div class="text-slate-600 dark:text-slate-400">02:00 PM</div>
+<div class="text-slate-800 dark:text-slate-200">MA-201 (Calc)</div>
+</div>
+<div class="grid grid-cols-3 gap-2 p-3 text-xs items-center">
+<div class="font-medium text-primary dark:text-primary-light">Oct 16</div>
+<div class="text-slate-600 dark:text-slate-400">10:00 AM</div>
+<div class="text-slate-800 dark:text-slate-200">CS-104 (Data Structures)</div>
+</div>
+</div>
+<div class="mt-3 flex gap-2">
+<button class="flex items-center gap-1 text-xs font-medium text-primary hover:text-primary-dark transition-colors">
+<span class="material-symbols-outlined text-[16px]">download</span>
+                                Download PDF
+                            </button>
+<button class="flex items-center gap-1 text-xs font-medium text-primary hover:text-primary-dark transition-colors">
+<span class="material-symbols-outlined text-[16px]">calendar_add_on</span>
+                                Add to Calendar
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- User Message -->
+<div class="flex items-end justify-end gap-3 mb-6">
+<div class="flex flex-col gap-1 items-end max-w-[85%] md:max-w-[70%]">
+<span class="text-xs text-slate-500 dark:text-slate-400 mr-1">You</span>
+<div class="bg-primary-light dark:bg-primary/20 p-3.5 rounded-2xl rounded-br-sm text-sm text-slate-900 dark:text-slate-100 shadow-sm leading-relaxed border border-transparent dark:border-primary/20">
+<p>Thanks! Also, where is the exam hall for CS-104?</p>
+</div>
+</div>
+</div>
+<!-- Typing Indicator -->
+<div class="flex items-end gap-3 mb-2">
+<div class="size-8 shrink-0 rounded-full bg-white dark:bg-slate-800 border border-accent-gold/30 flex items-center justify-center overflow-hidden shadow-sm">
+<img alt="AI Assistant Avatar" class="w-full h-full object-cover" data-alt="Abstract AI avatar or university mascot logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6O4AbKm3ANs5biXKIYdf7apONtw22gjjzuZHDD5u5L0kXg69BPWIrrE5PRgJQjRKlrpO3GZpZ5JJZBjaAoENjC3IJmfUQtUm8tAHgfs6QxcyKv7_BALu1v51-LcE8OPwxOsmtdGZK4SprAYTgJAm1ZS5jg3kgsPlnBRQkyVuD7AeF4VLwdMhhsQja7pJCxY_VSYHBZrouobIDIAb568OdmYbs9pDeCKIewXbl3XW8YZyz4J9v8dU6kfkEmc1yVVKuLv0LkUOBeTjx"/>
+</div>
+<div class="bg-white dark:bg-slate-800 border border-accent-gold/40 px-4 py-3 rounded-2xl rounded-bl-sm shadow-sm">
+<div class="flex gap-1">
+<span class="w-2 h-2 bg-slate-400 rounded-full animate-bounce"></span>
+<span class="w-2 h-2 bg-slate-400 rounded-full animate-bounce [animation-delay:-0.15s]"></span>
+<span class="w-2 h-2 bg-slate-400 rounded-full animate-bounce [animation-delay:-0.3s]"></span>
+</div>
+</div>
+</div>
+<!-- Spacer for bottom input area -->
+<div class="h-8"></div>
+</main>
+<!-- Input Area (Glassmorphism) -->
+<div class="absolute bottom-0 left-0 w-full z-20 glass-effect">
+<div class="w-full max-w-4xl mx-auto px-4 py-3 md:py-4">
+<form class="flex items-end gap-2" onsubmit="event.preventDefault();">
+<!-- Action Button (Attachment) -->
+<button class="p-2.5 text-slate-400 hover:text-primary transition-colors rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 shrink-0" type="button">
+<span class="material-symbols-outlined">add_circle</span>
+</button>
+<!-- Input Field -->
+<div class="flex-1 relative bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-inner focus-within:border-accent-gold/50 focus-within:ring-1 focus-within:ring-accent-gold/50 transition-all">
+<textarea class="w-full bg-transparent border-0 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:ring-0 py-3 px-4 resize-none max-h-32 text-sm leading-relaxed" placeholder="Type your academic query..." rows="1" style="min-height: 44px;"></textarea>
+<!-- Voice Input Icon inside right -->
+<button class="absolute right-2 bottom-1.5 p-1.5 text-slate-400 hover:text-primary transition-colors rounded-full" type="button">
+<span class="material-symbols-outlined text-[20px]">mic</span>
+</button>
+</div>
+<!-- Send Button -->
+<button class="p-3 bg-primary hover:bg-primary-dark text-white rounded-full shadow-lg hover:shadow-primary/30 transition-all shrink-0 active:scale-95 flex items-center justify-center" type="submit">
+<span class="material-symbols-outlined text-[20px] ml-0.5">send</span>
+</button>
+</form>
+<!-- Disclaimer / Footer -->
+<p class="text-[10px] text-center text-slate-400 mt-2">AI can make mistakes. Check important info.</p>
+</div>
+</div>
+</div>
+</body></html>

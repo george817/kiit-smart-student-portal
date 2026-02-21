@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Resume Analysis Result</h2>
+<div class="card">
+    <div class="card-body">
+        <pre style="white-space: pre-wrap;">{{ analysis }}</pre>
+    </div>
+</div>
+<a href="{{ url_for('resume.resume') }}" class="btn btn-secondary mt-3">Analyze Another</a>
+{% endblock %}

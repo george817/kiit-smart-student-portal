@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KIIT Smart Student Portal</title>
+    <!-- Link static CSS using Flask url_for -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header>
+        <h1>KIIT Smart Portal</h1>
+        <nav>
+            <a href="{{ url_for('chatbot.chat') }}">Full Chatbot</a>
+            <a href="{{ url_for('resume.resume') }}">Resume Scan</a>
+            <a href="{{ url_for('planner.planner') }}">Gen Planner</a>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <h2>Welcome, KIITian!</h2>
+        <p>Empowering your academic journey with State-of-the-Art AI Tools designed exclusively for KIIT students.
+            Enhance your learning, organize your timeline, and land your dream job efficiently.</p>
+    </div>
+
+    <!-- Chatbot Widget Section from Stitch -->
+    <div class="chatbot-widget">
+        <div class="chatbot-header">AI Quick Assist</div>
+        <div class="chatbot-body">
+            <div id="reply">Hello! How can I help you with your studies at KIIT today?</div>
+            <div class="chatbot-input-container">
+                <input type="text" id="message" placeholder="Ask something...">
+                <button onclick="sendMessage()">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <section class="features">
+        <div class="feature-card">
+            <h3>🤖 Deep Chat</h3>
+            <p>Need specialized tutoring? Go to our full-screen chatbot experience.</p>
+            <a href="{{ url_for('chatbot.chat') }}">Open Chat</a>
+        </div>
+
+        <div class="feature-card">
+            <h3>📄 Resume Pro</h3>
+            <p>AI-driven feedback to tailor your resume for top tech companies.</p>
+            <a href="{{ url_for('resume.resume') }}">Analyze CV</a>
+        </div>
+
+        <div class="feature-card">
+            <h3>📅 Study Planner</h3>
+            <p>Instantly generate practical study sequences for any exam.</p>
+            <a href="{{ url_for('planner.planner') }}">Plan Now</a>
+        </div>
+    </section>
+
+    <!-- Link static JS using Flask url_for -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>
